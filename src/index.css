@@ -1,3 +1,6 @@
+/* ── Google Fonts ── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
 /* ── Reset & Base ── */
 *,
 *::before,
@@ -35,8 +38,6 @@ body {
   --glass-bg: rgba(15, 15, 25, 0.7);
   --glass-border: rgba(255, 255, 255, 0.06);
 }
-
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 
 /* ── Skip to Main Content Link (Accessibility) ── */
 .skip-to-main {
