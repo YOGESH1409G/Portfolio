@@ -1,0 +1,137 @@
+/* ══════════════════════════════════════════════
+   GLITCH TEXT HEADER
+   ══════════════════════════════════════════════ */
+.glitch-header {
+  position: relative;
+  z-index: 2;
+}
+
+.glitch-container {
+  position: relative;
+  display: inline-block;
+}
+
+.glitch-title {
+  font-size: 3.5rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #ffffff 0%, var(--purple-glow) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 
+    0 0 30px rgba(168, 85, 247, 0.4),
+    0 0 60px rgba(168, 85, 247, 0.2);
+  letter-spacing: -0.03em;
+  position: relative;
+}
+
+.glitch-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  color: transparent;
+  background: linear-gradient(135deg, #ff00ff 0%, #00ffff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 
+    -2px 0 #ff00ff,
+    2px 0 #00ffff,
+    0 0 30px rgba(168, 85, 247, 0.8);
+  clip-path: polygon(0 0, 100% 0, 100% 45%, 0 45%);
+  animation: glitch-shift 0.3s infinite;
+}
+
+@keyframes glitch-shift {
+  0%, 100% {
+    transform: translate(0, 0);
+  }
+  33% {
+    transform: translate(-2px, 1px);
+  }
+  66% {
+    transform: translate(2px, -1px);
+  }
+}
+
+.glitch-subtitle {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  margin-top: 12px;
+  letter-spacing: 0.05em;
+}
+
+.terminal-prompt {
+  color: var(--purple-glow);
+  font-weight: 600;
+  margin-right: 8px;
+  animation: blink 1.5s steps(2) infinite;
+}
+
+@keyframes blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+/* Data stream effect */
+.glitch-subtitle::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--purple-glow),
+    transparent
+  );
+  animation: stream 3s linear infinite;
+}
+
+@keyframes stream {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .glitch-title {
+    font-size: 3rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .glitch-title {
+    font-size: 2.5rem;
+  }
+  
+  .glitch-subtitle {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .glitch-title {
+    font-size: 2rem;
+  }
+  
+  .glitch-subtitle {
+    font-size: 0.9rem;
+  }
+}

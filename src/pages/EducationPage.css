@@ -1,0 +1,36 @@
+/* ══════════════════════════════════════════════
+   EDUCATION PAGE
+   ══════════════════════════════════════════════ */
+.education-page {
+  min-height: 200vh; /* Ensure enough height for timeline scrolling */
+}
+
+.education-timeline-container {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 60px 24px 120px;
+  min-height: 100vh;
+}
+
+.education-cards-layer {
+  position: relative;
+  z-index: 10;
+  padding-top: 50px;
+}
+
+.education-card-wrapper {
+  position: relative;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .education-timeline-container {
+    padding: 40px 20px 80px;
+  }
+
+  .education-cards-layer {
+    padding-top: 30px;
+  }
+}

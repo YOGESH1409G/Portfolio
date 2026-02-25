@@ -1,0 +1,94 @@
+/* ══════════════════════════════════════════════
+   EDUCATION CARD
+   ══════════════════════════════════════════════ */
+.education-card {
+  width: 450px;
+  max-width: 90vw;
+  padding: 24px;
+  position: relative;
+  z-index: 10;
+}
+
+.education-card.align-left {
+  margin-right: auto;
+  margin-left: 0;
+}
+
+.education-card.align-right {
+  margin-left: auto;
+  margin-right: 0;
+}
+
+.education-label-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.education-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--purple-glow);
+  box-shadow: 0 0 12px var(--purple-glow);
+  flex-shrink: 0;
+}
+
+.education-schema-block {
+  background: rgba(10, 10, 18, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  padding: 20px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  line-height: 1.8;
+}
+
+/* Reuse database styles from components.css */
+.education-schema-block .db-nested {
+  margin-left: 16px;
+  padding-left: 12px;
+  border-left: 2px solid rgba(168, 85, 247, 0.2);
+}
+
+.education-schema-block .db-key {
+  color: #67e8f9;
+}
+
+.education-schema-block .db-type {
+  color: #c084fc;
+}
+
+.education-schema-block .db-value {
+  color: #86efac;
+}
+
+.education-schema-block .db-bracket {
+  color: var(--text-dim);
+}
+
+/* Typing cursor */
+.education-schema-block .code-cursor {
+  display: inline-block;
+  width: 8px;
+  height: 14px;
+  background: var(--purple-glow);
+  animation: blink 1s step-end infinite;
+  vertical-align: text-bottom;
+  margin-left: 2px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .education-card {
+    width: 100%;
+    margin-left: 60px !important;
+    margin-right: 0 !important;
+  }
+
+  .education-schema-block {
+    font-size: 0.72rem;
+    padding: 16px;
+  }
+}

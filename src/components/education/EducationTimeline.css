@@ -1,0 +1,21 @@
+/* ══════════════════════════════════════════════
+   EDUCATION TIMELINE SVG
+   ══════════════════════════════════════════════ */
+.education-timeline-svg {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .education-timeline-svg {
+    left: 30px;
+    transform: none;
+    width: 60px;
+  }
+}

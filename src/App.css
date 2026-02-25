@@ -1,0 +1,180 @@
+/* ── Main Container ── */
+.pipeline-container {
+  position: relative;
+  width: 100%;
+  min-height: 300vh;
+  background: var(--bg-dark);
+  overflow: hidden;
+  padding-top: 70px; /* Account for fixed navigation */
+}
+
+/* ── Blueprint Grid Overlay ── */
+.pipeline-container::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(0deg,
+      rgba(168, 85, 247, 0.03) 0px,
+      rgba(168, 85, 247, 0.03) 1px,
+      transparent 1px,
+      transparent 60px),
+    repeating-linear-gradient(90deg,
+      rgba(168, 85, 247, 0.03) 0px,
+      rgba(168, 85, 247, 0.03) 1px,
+      transparent 1px,
+      transparent 60px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Ambient glow spots ── */
+.pipeline-container::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 600px 600px at 15% 20%, rgba(168, 85, 247, 0.06), transparent),
+    radial-gradient(ellipse 500px 500px at 80% 55%, rgba(124, 58, 237, 0.05), transparent),
+    radial-gradient(ellipse 400px 400px at 40% 85%, rgba(109, 40, 217, 0.04), transparent);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Header ── */
+.pipeline-header {
+  position: relative;
+  z-index: 20;
+  text-align: center;
+  padding: 80px 20px 40px;
+}
+
+.pipeline-header h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 700;
+  background: linear-gradient(135deg, #f0f0f0 0%, var(--purple-glow) 50%, #c084fc 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.02em;
+}
+
+.pipeline-header p {
+  margin-top: 12px;
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  font-weight: 300;
+  letter-spacing: 0.04em;
+}
+
+/* ── Nodes Layout ── */
+.nodes-layer {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 60px 24px 120px;
+}
+
+.node-row {
+  display: flex;
+  justify-content: center;
+  gap: 60px;
+  margin-bottom: 120px;
+  flex-wrap: wrap;
+}
+
+.node-row.left {
+  justify-content: flex-start;
+  padding-left: 40px;
+}
+
+.node-row.right {
+  justify-content: flex-end;
+  padding-right: 40px;
+}
+
+.node-row.center {
+  justify-content: center;
+}
+
+/* ── Footer Badge ── */
+.pipeline-footer {
+  position: relative;
+  z-index: 20;
+  text-align: center;
+  padding: 40px 20px 80px;
+}
+
+.pipeline-footer span {
+  display: inline-block;
+  padding: 8px 20px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .nodes-layer {
+    max-width: 100%;
+    padding: 40px 20px 100px;
+  }
+
+  .node-row.left,
+  .node-row.right {
+    justify-content: center;
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .pipeline-container {
+    padding-top: 60px;
+    min-height: 150vh;
+  }
+
+  .pipeline-header {
+    padding: 60px 20px 30px;
+  }
+
+  .pipeline-header h1 {
+    font-size: 2rem;
+  }
+
+  .pipeline-header p {
+    font-size: 0.95rem;
+  }
+
+  .nodes-layer {
+    padding: 30px 16px 80px;
+  }
+
+  .node-row {
+    margin-bottom: 80px;
+  }
+
+  .pipeline-footer {
+    padding: 30px 20px 60px;
+  }
+}
+
+@media (max-width: 480px) {
+  .pipeline-header h1 {
+    font-size: 1.75rem;
+  }
+
+  .pipeline-header p {
+    font-size: 0.9rem;
+  }
+
+  .node-row {
+    margin-bottom: 60px;
+  }
+}

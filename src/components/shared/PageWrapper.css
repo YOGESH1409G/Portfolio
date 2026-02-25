@@ -1,0 +1,94 @@
+/* ══════════════════════════════════════════════
+   PAGE WRAPPER
+   ══════════════════════════════════════════════ */
+.page-wrapper {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  padding-top: 80px; /* Account for fixed navigation */
+  background: var(--bg-dark);
+}
+
+/* Blueprint Grid Overlay (reused from App.css) */
+.page-wrapper::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(0deg,
+      rgba(168, 85, 247, 0.03) 0px,
+      rgba(168, 85, 247, 0.03) 1px,
+      transparent 1px,
+      transparent 60px),
+    repeating-linear-gradient(90deg,
+      rgba(168, 85, 247, 0.03) 0px,
+      rgba(168, 85, 247, 0.03) 1px,
+      transparent 1px,
+      transparent 60px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Ambient glow spots */
+.page-wrapper::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 600px 600px at 15% 20%, rgba(168, 85, 247, 0.06), transparent),
+    radial-gradient(ellipse 500px 500px at 80% 55%, rgba(124, 58, 237, 0.05), transparent),
+    radial-gradient(ellipse 400px 400px at 40% 85%, rgba(109, 40, 217, 0.04), transparent);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Page Header ── */
+.page-header {
+  position: relative;
+  z-index: 20;
+  text-align: center;
+  padding: 60px 20px 40px;
+}
+
+.page-title {
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 700;
+  background: linear-gradient(135deg, #f0f0f0 0%, var(--purple-glow) 50%, #c084fc 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+}
+
+.page-subtitle {
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  font-weight: 300;
+  letter-spacing: 0.04em;
+}
+
+/* ── Page Content ── */
+.page-content {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 24px 80px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .page-wrapper {
+    padding-top: 60px;
+  }
+
+  .page-header {
+    padding: 40px 20px 30px;
+  }
+
+  .page-content {
+    padding: 20px 20px 60px;
+  }
+}

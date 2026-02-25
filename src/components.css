@@ -1,0 +1,618 @@
+/* ══════════════════════════════════════════════
+   SHARED  –  Glassmorphism Node Card
+   ══════════════════════════════════════════════ */
+.node-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow:
+        0 4px 30px rgba(0, 0, 0, 0.4),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.node-card:hover {
+    border-color: var(--border-glow);
+    box-shadow:
+        0 0 30px rgba(168, 85, 247, 0.15),
+        0 4px 30px rgba(0, 0, 0, 0.4),
+        inset 0 0 0 1px rgba(168, 85, 247, 0.08);
+}
+
+.node-label {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-size: 0.65rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    background: rgba(168, 85, 247, 0.15);
+    color: var(--purple-glow);
+    margin-bottom: 12px;
+}
+
+/* ══════════════════════════════════════════════
+   CODE EDITOR NODE
+   ══════════════════════════════════════════════ */
+.code-editor {
+    width: 420px;
+    max-width: 90vw;
+}
+
+.code-editor-titlebar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    background: rgba(10, 10, 18, 0.6);
+    border-radius: 16px 16px 0 0;
+}
+
+.titlebar-dots {
+    display: flex;
+    gap: 6px;
+}
+
+.titlebar-dots span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.titlebar-dots span:nth-child(1) {
+    background: #ff5f57;
+}
+
+.titlebar-dots span:nth-child(2) {
+    background: #ffbd2e;
+}
+
+.titlebar-dots span:nth-child(3) {
+    background: #28c840;
+}
+
+.titlebar-text {
+    flex: 1;
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.code-editor-body {
+    padding: 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    line-height: 1.7;
+    min-height: 200px;
+    color: var(--text-secondary);
+    border-radius: 0 0 16px 16px;
+}
+
+.code-line {
+    display: flex;
+    gap: 12px;
+}
+
+.code-line-number {
+    color: var(--text-dim);
+    user-select: none;
+    min-width: 22px;
+    text-align: right;
+}
+
+.code-line-content {
+    white-space: pre;
+}
+
+.code-keyword {
+    color: #c084fc;
+}
+
+.code-tag {
+    color: #f472b6;
+}
+
+.code-attr {
+    color: #67e8f9;
+}
+
+.code-string {
+    color: #86efac;
+}
+
+.code-comment {
+    color: #525270;
+    font-style: italic;
+}
+
+.code-bracket {
+    color: #a0a0b0;
+}
+
+.code-cursor {
+    display: inline-block;
+    width: 8px;
+    height: 15px;
+    background: var(--purple-glow);
+    animation: blink 1s step-end infinite;
+    vertical-align: text-bottom;
+    margin-left: 2px;
+}
+
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+}
+
+/* ══════════════════════════════════════════════
+   PIPELINE NODE
+   ══════════════════════════════════════════════ */
+.pipeline-node {
+    width: 280px;
+    max-width: 90vw;
+    padding: 20px;
+}
+
+.pipeline-step {
+    background: rgba(15, 15, 25, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.pipeline-step:hover {
+    border-color: var(--border-glow);
+    background: rgba(168, 85, 247, 0.06);
+}
+
+.pipeline-step-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+}
+
+.pipeline-step-icon.fetch {
+    background: rgba(96, 165, 250, 0.15);
+    color: #60a5fa;
+}
+
+.pipeline-step-icon.process {
+    background: rgba(250, 204, 21, 0.15);
+    color: #facc15;
+}
+
+.pipeline-step-icon.save {
+    background: rgba(52, 211, 153, 0.15);
+    color: #34d399;
+}
+
+.pipeline-step-text {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.pipeline-step-sub {
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    margin-top: 2px;
+}
+
+.pipeline-arrow {
+    display: flex;
+    justify-content: center;
+    padding: 6px 0;
+    color: var(--text-dim);
+    font-size: 0.75rem;
+}
+
+/* ══════════════════════════════════════════════
+   DATABASE NODE
+   ══════════════════════════════════════════════ */
+.database-node {
+    width: 380px;
+    max-width: 90vw;
+    padding: 20px;
+}
+
+.db-schema-block {
+    background: rgba(10, 10, 18, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    padding: 16px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    line-height: 1.65;
+}
+
+.db-nested {
+    margin-left: 16px;
+    padding-left: 12px;
+    border-left: 2px solid rgba(168, 85, 247, 0.2);
+}
+
+.db-key {
+    color: #67e8f9;
+}
+
+.db-type {
+    color: #c084fc;
+}
+
+.db-value {
+    color: #86efac;
+}
+
+.db-bracket {
+    color: var(--text-dim);
+}
+
+.db-table-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.db-table-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--purple-glow);
+    box-shadow: 0 0 8px var(--purple-glow);
+}
+
+/* ══════════════════════════════════════════════
+   DASHBOARD NODE
+   ══════════════════════════════════════════════ */
+.dashboard-node {
+    width: 400px;
+    max-width: 90vw;
+    padding: 20px;
+}
+
+.dashboard-metrics {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.metric-card {
+    flex: 1;
+    background: rgba(10, 10, 18, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    border-radius: 10px;
+    padding: 12px;
+    text-align: center;
+}
+
+.metric-value {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.metric-label {
+    font-size: 0.65rem;
+    color: var(--text-dim);
+    margin-top: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.dashboard-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    height: 120px;
+    padding: 16px;
+    background: rgba(10, 10, 18, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    border-radius: 10px;
+}
+
+.chart-bar-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    justify-content: flex-end;
+}
+
+.chart-bar {
+    width: 100%;
+    border-radius: 4px 4px 0 0;
+    background: linear-gradient(180deg, var(--purple-glow) 0%, var(--purple-deep) 100%);
+    box-shadow: 0 0 12px rgba(168, 85, 247, 0.3);
+}
+
+.chart-bar-label {
+    font-size: 0.6rem;
+    color: var(--text-dim);
+    margin-top: 6px;
+    text-transform: uppercase;
+}
+
+/* ══════════════════════════════════════════════
+   CONNECTING LINES SVG
+   ══════════════════════════════════════════════ */
+.connecting-lines-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.orb-glow {
+    fill: var(--purple-glow);
+    filter: url(#glow);
+}
+
+/* ══════════════════════════════════════════════
+   MAGNETIC TOOLTIP
+   ══════════════════════════════════════════════ */
+.magnetic-tooltip {
+    position: fixed;
+    z-index: 1000;
+    padding: 8px 14px;
+    background: var(--purple-deep);
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 500;
+    border-radius: 8px;
+    pointer-events: none;
+    white-space: nowrap;
+    box-shadow: 0 4px 20px rgba(168, 85, 247, 0.4);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.magnetic-tooltip.visible {
+    opacity: 1;
+}
+
+/* ══════════════════════════════════════════════
+   FLOATING WRAPPER  –  hover glow override
+   ══════════════════════════════════════════════ */
+.floating-wrapper {
+    cursor: default;
+}
+/* ── Touch Device Optimizations ── */
+@media (hover: none) and (pointer: coarse) {
+  .floating-wrapper {
+    /* Reduce animation intensity on touch devices for better performance */
+  }
+  
+  .node-card:hover {
+    /* Disable hover effects on touch devices */
+    border-color: var(--glass-border);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+  }
+  
+  .pipeline-step:hover {
+    border-color: rgba(255, 255, 255, 0.05);
+    background: rgba(15, 15, 25, 0.8);
+  }
+}
+
+/* ── Responsive Text Sizes ── */
+@media (max-width: 480px) {
+  .titlebar-text {
+    font-size: 0.7rem;
+  }
+  
+  .node-label {
+    font-size: 0.6rem;
+  }
+  
+  .code-editor-body {
+    font-size: 0.75rem;
+  }
+  
+  .db-schema-block {
+    font-size: 0.72rem;
+  }
+}
+/* ── Touch Device Optimizations ── */
+@media (hover: none) and (pointer: coarse) {
+  .floating-wrapper {
+    /* Reduce animation intensity on touch devices for better performance */
+  }
+  
+  .node-card:hover {
+    /* Disable hover effects on touch devices */
+    border-color: var(--glass-border);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+  }
+}
+
+/* ── Responsive Text Sizes ── */
+@media (max-width: 480px) {
+  .titlebar-text {
+    font-size: 0.7rem;
+  }
+  
+  .node-label {
+    font-size: 0.6rem;
+  }
+}
+
+/* ══════════════════════════════════════════════
+   TECHY EFFECTS - Scanning & Data Streams
+   ══════════════════════════════════════════════ */
+
+/* Scanning Effect on Hover */
+.node-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.node-card::before {
+  content: '';
+  position: absolute;
+  top: -100%;
+  left: 0;
+  right: 0;
+  height: 100%;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(168, 85, 247, 0.1) 50%,
+    transparent
+  );
+  transition: top 0.6s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.node-card:hover::before {
+  top: 100%;
+}
+
+/* Data stream on card edges */
+.node-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 16px;
+  padding: 1px;
+  background: linear-gradient(
+    45deg,
+    transparent,
+    var(--purple-glow),
+    transparent
+  );
+  -webkit-mask: 
+    linear-gradient(#fff 0 0) content-box, 
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  animation: rotate-border 4s linear infinite;
+  pointer-events: none;
+}
+
+.node-card:hover::after {
+  opacity: 0.3;
+}
+
+@keyframes rotate-border {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Glowing pulse on active elements */
+.dashboard-metric,
+.pipeline-step,
+.db-table,
+.skill-item {
+  position: relative;
+}
+
+.dashboard-metric::before,
+.pipeline-step::before,
+.skill-item::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  padding: 2px;
+  background: linear-gradient(45deg, var(--purple-glow), transparent);
+  -webkit-mask: 
+    linear-gradient(#fff 0 0) content-box, 
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.dashboard-metric:hover::before,
+.pipeline-step:hover::before,
+.skill-item:hover::before {
+  opacity: 0.6;
+  animation: pulse-glow 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+/* Circuit board effect for headers */
+.pipeline-header {
+  position: relative;
+}
+
+.pipeline-header::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: -50px;
+  width: 40px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--purple-glow));
+  opacity: 0.5;
+}
+
+.pipeline-header::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: -50px;
+  width: 40px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--purple-glow), transparent);
+  opacity: 0.5;
+}
+
+@media (max-width: 768px) {
+  .pipeline-header::before,
+  .pipeline-header::after {
+    display: none;
+  }
+}

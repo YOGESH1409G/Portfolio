@@ -1,0 +1,191 @@
+/* ══════════════════════════════════════════════
+   TECHY BACKGROUND EFFECTS
+   ══════════════════════════════════════════════ */
+.techy-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+/* ── Binary Rain ── */
+.binary-rain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.08;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  color: var(--purple-glow);
+  overflow: hidden;
+}
+
+.binary-column {
+  position: absolute;
+  top: -100%;
+  white-space: pre;
+  line-height: 1.2;
+  text-shadow: 0 0 8px var(--purple-glow);
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  0% {
+    top: -100%;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    top: 110%;
+    opacity: 0;
+  }
+}
+
+/* ── Animated Grid ── */
+.tech-grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.15;
+}
+
+.grid-line {
+  position: absolute;
+  background: linear-gradient(to bottom, transparent, var(--purple-glow), transparent);
+}
+
+.grid-line.vertical {
+  width: 1px;
+  height: 100%;
+}
+
+.grid-line.horizontal {
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(to right, transparent, var(--purple-glow), transparent);
+}
+
+/* ── Scanline Effect ── */
+.scanline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(168, 85, 247, 0.8),
+    transparent
+  );
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.6);
+  top: -2px;
+}
+
+/* ── Floating Particles ── */
+.tech-particles {
+  position: absolute;
+  inset: 0;
+}
+
+.tech-particle {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: var(--purple-glow);
+  border-radius: 50%;
+  box-shadow: 0 0 4px var(--purple-glow);
+  animation: float-particle linear infinite;
+  opacity: 0.6;
+}
+
+@keyframes float-particle {
+  0% {
+    transform: translateY(100vh) translateX(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.6;
+  }
+  90% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(-100px) translateX(100px);
+    opacity: 0;
+  }
+}
+
+/* ── Corner Brackets ── */
+.corner-brackets {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.bracket {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--purple-glow);
+  opacity: 0.4;
+  animation: bracket-pulse 3s ease-in-out infinite;
+}
+
+.bracket.top-left {
+  top: 20px;
+  left: 20px;
+  border-right: none;
+  border-bottom: none;
+}
+
+.bracket.top-right {
+  top: 20px;
+  right: 20px;
+  border-left: none;
+  border-bottom: none;
+}
+
+.bracket.bottom-left {
+  bottom: 20px;
+  left: 20px;
+  border-right: none;
+  border-top: none;
+}
+
+.bracket.bottom-right {
+  bottom: 20px;
+  right: 20px;
+  border-left: none;
+  border-top: none;
+}
+
+@keyframes bracket-pulse {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.1);
+  }
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .bracket {
+    width: 30px;
+    height: 30px;
+  }
+  
+  .bracket.top-left,
+  .bracket.top-right {
+    top: 80px;
+  }
+}
